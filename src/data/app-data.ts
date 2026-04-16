@@ -17,6 +17,132 @@ export const homeStats = {
   peakDescription: "15 minutes of immersive contextual practice.",
 };
 
+export const modulesDashboard = {
+  greeting: "Welcome back, Alex",
+  headline: "Focus on today.",
+  dailyGoal: 75,
+  dailyGoalCopy: "Almost there.",
+  peakEyebrow: "TODAY'S PEAK",
+  peakTitle: "Mastering Idioms in Business",
+  peakDescription: "15 minutes of immersive contextual practice.",
+  streakValue: "12",
+  streakLabel: "Day Streak",
+  wordValue: "450",
+  wordLabel: "Words Learned",
+};
+
+export const dailyPlanStack = {
+  date: "MARCH 14, 2024",
+  title: "Your Daily\nFlow",
+  tag: "SPEAKING",
+  status: "NEXT UP",
+  lessonTitle: "The Art of\nNegotiation",
+  lessonCopy: "Practice key phrases for professional business meetings.",
+  learners: "12 students practicing now",
+  footerCards: [
+    { id: "grammar", eyebrow: "GRAMMAR", title: "Modal Verbs", icon: "book-open-variant" as IconName },
+    { id: "vocab", eyebrow: "VOCABULARY", title: "Modern Tech", icon: "cards-outline" as IconName },
+  ],
+};
+
+export const continueLesson = {
+  eyebrow: "CURRENT MODULE",
+  title: "Present Perfect",
+  description: "Mastering the connection between past and present through conversation.",
+  progress: 70,
+};
+
+export const progressSnapshot = {
+  eyebrow: "DAILY MOMENTUM",
+  title: "Your Progress",
+  streak: "5",
+  xp: "240",
+  weeklyGain: "+12%",
+  days: [
+    { id: "MON", value: 0.18, active: true },
+    { id: "TUE", value: 0.42, active: true },
+    { id: "WED", value: 0.58, active: true },
+    { id: "THU", value: 0.48, active: true },
+    { id: "FRI", value: 0.82, active: "strong" },
+    { id: "SAT", value: 0.16, active: false },
+    { id: "SUN", value: 0.1, active: false },
+  ],
+};
+
+export const dailyFlowVariant = {
+  greeting: "Welcome back, Scholar",
+  headline: "Daily Flow",
+  resumeTag: "ADVANCED B2",
+  resumeTitle: "Mastering\nPhrasal Verbs",
+  streakValue: "12",
+  pointsValue: "840",
+  upcoming: [
+    { id: "accent", title: "Accent Perfect", subtitle: "5 mins", icon: "account-voice" as IconName },
+    { id: "gatsby", title: "The Great Gatsby", subtitle: "Reading", icon: "book-open-variant" as IconName },
+  ],
+};
+
+export const emptyHomeState = {
+  title: "All caught up!",
+  description: "You've mastered all your current goals. Time for a well-deserved break or a quick recap.",
+};
+
+export const aiRecommendation = {
+  greeting: "Hello, Julian",
+  streakCopy: "Day 12 of your streak",
+  tag: "AI RECOMMENDATION",
+  title: "Try Speaking\nPractice\nnext.",
+  subtitle: "Based on your A2 level.",
+  progressCards: [
+    { id: "vocabulary", title: "VOCABULARY", value: "420/500", progress: 0.84, icon: "book-open-variant" as IconName },
+    { id: "goal", title: "TODAY'S GOAL", value: "15m", progress: 0.6, icon: "timer-outline" as IconName },
+  ],
+  recentActivity: {
+    title: "Grammar Basics",
+    subtitle: "Completed 2 hours ago",
+    icon: "book-open-page-variant-outline" as IconName,
+  },
+};
+
+export const recentWords = {
+  title: "Recent Words",
+  subtitle: "Your lexicon is expanding. You've mastered 5 new terms today.",
+  badgeTitle: "GROWTH STREAK",
+  badgeCopy: "Your vocabulary is in the top 5%\nthis week.",
+  badgeMeta: "+12 Words",
+  items: [
+    { id: "ephemeral", title: "Ephemeral", type: "ADJECTIVE", icon: "star-four-points" as IconName, state: "done" },
+    { id: "resilience", title: "Resilience", type: "NOUN", icon: "star-four-points" as IconName, state: "done" },
+    { id: "eloquent", title: "Eloquent", type: "ADJECTIVE", icon: "hand-pointing-right" as IconName, state: "menu", highlighted: true },
+    { id: "cognitive", title: "Cognitive", type: "ADJECTIVE", icon: "head-cog-outline" as IconName, state: "done" },
+    { id: "luminous", title: "Luminous", type: "ADJECTIVE", icon: "lightbulb-outline" as IconName, state: "done" },
+  ],
+};
+
+export const notificationEntry = {
+  title: "Recent Activity",
+  badge: "2 NEW",
+  items: [
+    {
+      id: "promotion",
+      title: "League Promotion",
+      subtitle: "You've moved up to the Emerald League!",
+      icon: "trophy-outline" as IconName,
+    },
+    {
+      id: "weekly",
+      title: "Weekly Report",
+      subtitle: "Your vocabulary increased by 14% this week.",
+      icon: "hand-pointing-right" as IconName,
+    },
+  ],
+  backgroundCards: [
+    { id: "morning", title: "Morning Review", subtitle: "12 new phrasal verbs" },
+    { id: "streak", title: "14", subtitle: "Day Streak" },
+    { id: "xp", title: "2.4k", subtitle: "Exp Points" },
+  ],
+};
+
 export const quickPracticeItems = [
   {
     id: "flashcards",

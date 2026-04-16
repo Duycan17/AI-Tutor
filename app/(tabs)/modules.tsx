@@ -1,62 +1,90 @@
+import { useRouter, type Href } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
-import { AppHeader } from "@/src/components/app-header";
-import { GradientFeatureCard, SoftCard, StatCard } from "@/src/components/cards";
-import { ScreenShell } from "@/src/components/screen-shell";
-import { homeStats } from "@/src/data/app-data";
+import {
+  DashboardCard,
+  DashboardGradientCard,
+  DashboardPrimaryButton,
+  DashboardShell,
+} from "@/src/components/dashboard-shell";
+import { modulesDashboard } from "@/src/data/app-data";
 
 export default function ModulesScreen() {
   const router = useRouter();
 
   return (
-    <ScreenShell header={<AppHeader title="EnglishFlow" avatarLabel="AT" />}>
-      <View className="gap-4">
-        <Text className="text-[18px] text-muted">{homeStats.greeting}</Text>
-        <Text className="text-[56px] font-extrabold leading-[58px] tracking-[-2px] text-ink">
-          {homeStats.headline}
+    <DashboardShell accessory={{ type: "avatar", label: "AT" }}>
+      <View className="gap-2">
+        <Text className="text-[18px] text-muted">{modulesDashboard.greeting}</Text>
+        <Text className="text-[48px] font-extrabold leading-[50px] tracking-[-1.6px] text-ink">
+          {modulesDashboard.headline}
         </Text>
       </View>
 
-      <SoftCard className="mt-10">
-        <Text className="text-sm font-bold tracking-[3px] text-muted">DAILY GOAL</Text>
-        <View className="mt-10 flex-row items-center justify-between">
+      <DashboardCard className="mt-8 px-6 py-6">
+        <Text className="text-[15px] font-bold tracking-[2.5px] text-muted">DAILY GOAL</Text>
+        <View className="mt-7 flex-row items-center justify-between">
           <View className="gap-2">
-            <Text className="text-[56px] font-extrabold tracking-[-2px] text-brand-700">
-              {homeStats.dailyGoal}%
+            <Text className="text-[52px] font-extrabold tracking-[-2px] text-brand-700">
+              {modulesDashboard.dailyGoal}%
             </Text>
-            <Text className="text-[18px] text-muted">{homeStats.goalCopy}</Text>
+            <Text className="text-[16px] text-muted">{modulesDashboard.dailyGoalCopy}</Text>
           </View>
 
-          <View className="h-40 w-40 items-center justify-center rounded-full border-[14px] border-brand-700">
-            <MaterialCommunityIcons name="star-four-points" size={44} color="#067647" />
+          <View className="h-28 w-28 items-center justify-center rounded-full border-[10px] border-brand-700">
+            <MaterialCommunityIcons name="star-four-points" size={34} color="#067647" />
           </View>
         </View>
-      </SoftCard>
+      </DashboardCard>
 
-      <View className="mt-8">
-        <GradientFeatureCard
-          eyebrow={homeStats.peakTag}
-          title={homeStats.peakTitle}
-          description={homeStats.peakDescription}
-          buttonLabel="Start Lesson"
-          onPress={() => router.push("/modules/topics")}
+      <DashboardGradientCard className="mt-8 px-6 py-6">
+        <View className="absolute right-6 top-6 h-11 w-11 items-center justify-center rounded-full bg-white/15">
+          <MaterialCommunityIcons name="star" size={24} color="#FFFFFF" />
+        </View>
+        <View className="self-start rounded-full bg-white/18 px-4 py-2">
+          <Text className="text-[13px] font-bold tracking-[2px] text-white">
+            {modulesDashboard.peakEyebrow}
+          </Text>
+        </View>
+        <Text className="mt-8 max-w-[270px] text-[32px] font-extrabold leading-10 text-white">
+          {modulesDashboard.peakTitle}
+        </Text>
+        <Text className="mt-5 max-w-[280px] text-[17px] leading-8 text-white/85">
+          {modulesDashboard.peakDescription}
+        </Text>
+        <DashboardPrimaryButton
+          label="Start Lesson"
+          subtle
+          className="mt-8"
+          onPress={() => router.push("/modules/today-plan" as Href)}
         />
-      </View>
+      </DashboardGradientCard>
 
       <View className="mt-8 flex-row gap-4">
-        <StatCard
-          label="DAY STREAK"
-          value={String(homeStats.dayStreak)}
-          icon="lightning-bolt-outline"
-        />
-        <StatCard
-          label="WORDS LEARNED"
-          value={String(homeStats.wordsLearned)}
-          icon="book-open-page-variant-outline"
-        />
+        <Pressable className="flex-1" onPress={() => router.push("/modules/progress" as Href)}>
+          <DashboardCard className="min-h-[146px] px-6 py-5">
+            <MaterialCommunityIcons name="lightning-bolt-outline" size={30} color="#4A6B5D" />
+            <Text className="mt-7 text-[44px] font-extrabold tracking-[-1.2px] text-ink">
+              {modulesDashboard.streakValue}
+            </Text>
+            <Text className="text-[16px] text-muted">{modulesDashboard.streakLabel}</Text>
+          </DashboardCard>
+        </Pressable>
+        <Pressable className="flex-1" onPress={() => router.push("/modules/recent-words" as Href)}>
+          <DashboardCard className="min-h-[146px] px-6 py-5">
+            <MaterialCommunityIcons
+              name="book-open-page-variant-outline"
+              size={30}
+              color="#4A6B5D"
+            />
+            <Text className="mt-7 text-[44px] font-extrabold tracking-[-1.2px] text-ink">
+              {modulesDashboard.wordValue}
+            </Text>
+            <Text className="text-[16px] text-muted">{modulesDashboard.wordLabel}</Text>
+          </DashboardCard>
+        </Pressable>
       </View>
-    </ScreenShell>
+    </DashboardShell>
   );
 }
