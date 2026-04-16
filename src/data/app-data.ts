@@ -323,37 +323,38 @@ export const aiTutorActions = [
   {
     id: "review",
     title: "Review",
-    subtitle: "Speaking & writing feedback",
+    subtitle: "Vocabulary drill",
     icon: "chart-line-variant" as IconName,
-    route: "/ai/feedback" as Href,
+    route: "/ai/feedback-snapshot" as Href,
   },
 ];
 
 export const aiSession = {
-  eyebrow: "ADAPTIVE COACH",
-  title: "Your AI session is warmed up.",
+  title: "AI Session",
   subtitle:
-    "Jump back into a guided lesson with personalized prompts, quick corrections, and context-rich examples.",
-  streak: "12 day streak",
-  duration: "8 min focus block",
-  level: "B1 to B2",
-  highlights: [
+    "Jump back into a guided lesson with prompts, corrections, and context-rich examples.",
+  primary: {
+    title: "Continue Lesson",
+    subtitle: "Resume your current AI path",
+    badge: "CONTINUE",
+  },
+  secondary: [
     {
-      id: "conversation",
-      label: "TODAY'S FOCUS",
-      value: "Small talk in real conversations",
+      id: "warmup",
+      title: "Speaking Warm-up",
+      subtitle: "Quick pronunciation prep",
+      icon: "translate" as IconName,
+      route: "/practice/speaking-intro" as Href,
     },
     {
-      id: "goal",
-      label: "MICRO GOAL",
-      value: "Answer naturally in 3 complete sentences",
+      id: "recall",
+      title: "Vocabulary Recall",
+      subtitle: "Review weak words in context",
+      icon: "book-open-variant" as IconName,
+      route: "/ai/history" as Href,
     },
   ],
-  prompts: [
-    "Help me answer like a native speaker.",
-    "Turn this into a more confident reply.",
-    "Give me one easier and one more advanced version.",
-  ],
+  promptTip: 'Try: "Give me one easier and one more advanced reply."',
 };
 
 export const aiExamples = [
@@ -385,21 +386,30 @@ export const aiExamples = [
 ];
 
 export const aiTranslate = {
-  sourceLabel: "SOURCE",
-  sourceText: "Could you help me phrase this more politely for a work message?",
-  detectedLanguage: "English",
-  targetLabel: "TRANSLATION",
-  targetText: "Ban co the giup toi dien dat cau nay lich su hon cho mot tin nhan cong viec duoc khong?",
-  targetLanguage: "Vietnamese",
-  notes: [
-    "Keeps a respectful tone suitable for workplace chat.",
-    "Preserves the user's intent without sounding too formal.",
+  title: "AI Translate",
+  subtitle:
+    "Translate with tone, context, and cleaner phrasing for messages or study notes.",
+  primary: {
+    title: "Translate Message",
+    subtitle: "Get a natural version instantly",
+    badge: "LIVE",
+  },
+  secondary: [
+    {
+      id: "formal",
+      title: "Formal Rewrite",
+      subtitle: "Polish it for work or study",
+      icon: "translate" as IconName,
+    },
+    {
+      id: "pronunciation",
+      title: "Pronunciation Help",
+      subtitle: "Hear it before you say it",
+      icon: "book-open-variant" as IconName,
+    },
   ],
-  alternatives: [
-    "Could you make this sound more professional?",
-    "Can you rewrite this in a softer tone?",
-    "Help me say this more naturally.",
-  ],
+  promptTip:
+    "Paste a sentence and ask for a friendlier or more professional tone.",
 };
 
 export const aiFeedback = {
@@ -419,6 +429,155 @@ export const aiFeedback = {
     "Hold the final consonant a little longer in 'botanique'.",
     "Pause slightly less between the article and noun.",
     "Repeat once at a slower speed, then once naturally.",
+  ],
+};
+
+export const aiFeedbackSnapshot = {
+  title: "AI Feedback",
+  subtitle:
+    "See what improved, what still needs work, and the next best action for your study flow.",
+  primary: {
+    title: "Session Score",
+    subtitle: "Pronunciation 88% • Fluency 81%",
+    badge: "UPDATED",
+  },
+  items: [
+    {
+      id: "well",
+      title: "What Went Well",
+      subtitle: "Clear vowels and stronger pacing",
+      icon: "translate" as IconName,
+    },
+    {
+      id: "focus",
+      title: "Next Focus",
+      subtitle: "Finish sentence endings more smoothly",
+      icon: "book-open-variant" as IconName,
+    },
+  ],
+  tip: "Biggest gain this week: more natural rhythm in short spoken answers.",
+};
+
+export const translationContext = {
+  eyebrow: "LINGUISTIC INSIGHT",
+  title: "Translation",
+  sourceTag: "JAPANESE",
+  sourceText: "木漏れ日",
+  sourceNote: "Komorebi",
+  targetTag: "ENGLISH",
+  targetText: "Sunlight filtering through the\nleaves of trees.",
+  contextTitle: "Cultural Context",
+  contextBody:
+    "This untranslatable word captures the Japanese aesthetic of wabi-sabi-finding beauty in the transient nature of light and shadow. It emphasizes a moment of quiet connection with nature.",
+  chips: ["KO-MO-RE-BI", "Nature"],
+};
+
+export const roleplaySetup = {
+  eyebrow: "PRACTICE MODE",
+  title: "Choose your scenario",
+  scenarios: [
+    {
+      id: "coffee",
+      title: "Ordering coffee",
+      subtitle: "Cafe setting • 5 mins",
+      icon: "coffee-outline" as IconName,
+      route: "/ai/roleplay-chat" as Href,
+    },
+    {
+      id: "interview",
+      title: "Job interview",
+      subtitle: "Formal office • 15 mins",
+      icon: "briefcase-outline" as IconName,
+      route: "/ai/roleplay-chat" as Href,
+    },
+    {
+      id: "airport",
+      title: "Airport check-in",
+      subtitle: "Terminal A • 10 mins",
+      icon: "airplane-takeoff" as IconName,
+      route: "/ai/roleplay-chat" as Href,
+    },
+  ],
+  quote: '"The best way to learn a language is to live\nit."',
+};
+
+export const roleplayChat = {
+  title: "Roleplay Session",
+  timer: "08:42",
+  scenario: "Ordering at a Parisian\nCafe",
+  accent: "Vwa-la",
+  assistantLabel: "LE SERVEUR",
+  assistantText:
+    "Bonjour ! Bienvenue au Petit Jardin.\nVous désirez commander tout de\nsuite ?",
+  assistantNote: "Petit Jardin (Little Garden)",
+  userLabel: "YOU",
+  userText: "Oui, je voudrais un cafe au lait et un\ncroissant, s'il vous plait.",
+  quickReplies: ['"C\'est tout, merci."', '"Quel est le prix ?"', "Hint"],
+};
+
+export const aiSuggestions = {
+  title: "Next Steps",
+  subtitle: "Refining your mastery",
+  cards: [
+    {
+      id: "tense",
+      title: "Review past tense",
+      subtitle: "Focus on irregular verb conjugations",
+      icon: "history" as IconName,
+      badges: ["GRAMMAR", "10 MIN"],
+    },
+    {
+      id: "vocab",
+      title: "Practice vocabulary",
+      subtitle: "15 new words from today's session",
+      icon: "book-open-variant" as IconName,
+      progress: "75%",
+    },
+  ],
+  note:
+    "You're doing great! These suggestions are personalized based on your recent conversation.",
+};
+
+export const aiSaveResponse = {
+  title: "Saved",
+  subtitle: "The response has been safely\nstored in your notebook.",
+  notebookLabel: "NOTEBOOK",
+  notebookTitle: "Language Essentials",
+};
+
+export const aiHistory = {
+  title: "History",
+  subtitle: "Review your path to mastery.",
+  items: [
+    {
+      id: "lit",
+      title: "French Literature",
+      meta: "TODAY",
+      subtitle: "Discussing Baudelaire's Les Fleurs du Mal.",
+      icon: "book-open-variant" as IconName,
+      active: true,
+    },
+    {
+      id: "grammar",
+      title: "Grammar Focus",
+      meta: "OCT 12",
+      subtitle: "Perfecting the Subjunctive Mood in\ncontext.",
+      icon: "translate" as IconName,
+    },
+    {
+      id: "bistro",
+      title: "At the Bistro",
+      meta: "OCT 10",
+      subtitle: "Roleplay: Ordering a three-course meal.",
+      icon: "silverware-fork-knife" as IconName,
+    },
+    {
+      id: "travel",
+      title: "Travel Essentials",
+      meta: "OCT 08",
+      subtitle: "Directions and airport vocabulary.",
+      icon: "airplane-takeoff" as IconName,
+    },
   ],
 };
 

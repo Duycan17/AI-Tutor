@@ -1,78 +1,95 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
-import { AppHeader } from "@/src/components/app-header";
-import { PillButton, SoftCard } from "@/src/components/cards";
-import { ScreenShell } from "@/src/components/screen-shell";
+import { FlowHeader, FlowScreen, HeaderAvatar } from "@/src/components/flow-chrome";
 import { aiTranslate } from "@/src/data/app-data";
 
 export default function AiTranslateScreen() {
   const router = useRouter();
 
   return (
-    <ScreenShell header={<AppHeader title="EnglishFlow" mode="back" avatarLabel="AI" />}>
-      <View className="flex-row items-center gap-4">
-        <View className="h-20 w-20 items-center justify-center rounded-[28px] bg-brand-100">
-          <MaterialCommunityIcons name="translate" size={38} color="#067647" />
+    <FlowScreen
+      activeTab="ai"
+      header={
+        <FlowHeader
+          title="EnglishFlow"
+          leftIcon="menu"
+          rightAccessory={<HeaderAvatar icon="account" />}
+        />
+      }
+      contentClassName="items-center"
+    >
+      <View className="mt-8 h-24 w-24 items-center justify-center rounded-[28px] bg-[#E6F5EA]">
+        <MaterialCommunityIcons name="head-question-outline" size={42} color="#067647" />
+      </View>
+      <Text className="mt-8 text-[30px] font-extrabold tracking-[-1px] text-ink">
+        {aiTranslate.title}
+      </Text>
+      <Text className="mt-4 max-w-[300px] text-center text-[16px] leading-8 text-muted">
+        Translate with tone, context,{"\n"}and cleaner phrasing for messages{"\n"}or study notes.
+      </Text>
+
+      <Pressable
+        onPress={() => router.push("/ai/translation-context")}
+        className="mt-8 w-full rounded-[28px] bg-[#10A63D] px-5 py-5"
+        style={{
+          shadowColor: "#0E8D4B",
+          shadowOpacity: 0.16,
+          shadowRadius: 18,
+          shadowOffset: { width: 0, height: 12 },
+          elevation: 4,
+        }}
+      >
+        <View className="flex-row items-start justify-between">
+          <MaterialCommunityIcons name="message-outline" size={24} color="#FFFFFF" />
+          <View className="rounded-full bg-white/12 px-4 py-2">
+            <Text className="text-[10px] font-bold tracking-[1.5px] text-white/70">
+              {aiTranslate.primary.badge}
+            </Text>
+          </View>
         </View>
-        <View className="flex-1 gap-2">
-          <Text className="text-sm font-bold tracking-[3px] text-muted">REAL-TIME ASSIST</Text>
-          <Text className="text-[36px] font-extrabold leading-[38px] tracking-[-2px] text-ink">
-            Translate with tone.
+        <Text className="mt-6 text-[18px] font-bold text-white">{aiTranslate.primary.title}</Text>
+        <Text className="mt-1 text-[12px] text-white/80">{aiTranslate.primary.subtitle}</Text>
+      </Pressable>
+
+      <View className="mt-5 w-full gap-4">
+        {aiTranslate.secondary.map((item) => (
+          <Pressable
+            key={item.id}
+            onPress={() =>
+              router.push(item.id === "formal" ? "/ai/translation-context" : "/practice/recording")
+            }
+            className="rounded-[24px] bg-white/95 px-5 py-5"
+            style={{
+              shadowColor: "#064E3B",
+              shadowOpacity: 0.08,
+              shadowRadius: 16,
+              shadowOffset: { width: 0, height: 10 },
+              elevation: 3,
+            }}
+          >
+            <View className="flex-row items-center gap-4">
+              <View className="h-14 w-14 items-center justify-center rounded-[18px] bg-[#EEF4F0]">
+                <MaterialCommunityIcons name={item.icon} size={24} color="#60716A" />
+              </View>
+              <View>
+                <Text className="text-[16px] font-bold text-ink">{item.title}</Text>
+                <Text className="mt-1 text-[12px] text-muted">{item.subtitle}</Text>
+              </View>
+            </View>
+          </Pressable>
+        ))}
+      </View>
+
+      <View className="mt-8 rounded-full bg-[#DDEEE3] px-5 py-3">
+        <View className="flex-row items-center gap-2">
+          <MaterialCommunityIcons name="lightbulb-on-outline" size={14} color="#60716A" />
+          <Text className="text-[11px] font-semibold text-muted">
+            Paste a sentence and ask for{"\n"}a friendlier or more professional tone.
           </Text>
         </View>
       </View>
-
-      <SoftCard className="mt-8 rounded-[34px] bg-[#F8FCF9]">
-        <Text className="text-xs font-bold tracking-[3px] text-muted">{aiTranslate.sourceLabel}</Text>
-        <Text className="mt-4 text-[24px] font-bold leading-9 text-ink">{aiTranslate.sourceText}</Text>
-        <View className="mt-5 self-start rounded-full bg-white px-4 py-2">
-          <Text className="font-semibold text-brand-900">{aiTranslate.detectedLanguage}</Text>
-        </View>
-      </SoftCard>
-
-      <SoftCard className="mt-4 rounded-[34px] border-brand-700/10 bg-white">
-        <Text className="text-xs font-bold tracking-[3px] text-brand-900">{aiTranslate.targetLabel}</Text>
-        <Text className="mt-4 text-[24px] font-bold leading-9 text-ink">{aiTranslate.targetText}</Text>
-        <View className="mt-5 self-start rounded-full bg-brand-100 px-4 py-2">
-          <Text className="font-semibold text-brand-900">{aiTranslate.targetLanguage}</Text>
-        </View>
-      </SoftCard>
-
-      <View className="mt-4 gap-4">
-        <SoftCard className="rounded-[30px]">
-          <Text className="text-sm font-bold tracking-[3px] text-muted">WHY THIS WORKS</Text>
-          <View className="mt-5 gap-3">
-            {aiTranslate.notes.map((note) => (
-              <View key={note} className="flex-row gap-3">
-                <MaterialCommunityIcons name="check-circle" size={22} color="#067647" />
-                <Text className="flex-1 text-[16px] leading-7 text-ink">{note}</Text>
-              </View>
-            ))}
-          </View>
-        </SoftCard>
-
-        <SoftCard className="rounded-[30px]">
-          <Text className="text-sm font-bold tracking-[3px] text-muted">ALTERNATIVE PROMPTS</Text>
-          <View className="mt-5 flex-row flex-wrap gap-3">
-            {aiTranslate.alternatives.map((alternative) => (
-              <View key={alternative} className="rounded-full bg-brand-50 px-4 py-3">
-                <Text className="font-semibold text-brand-900">{alternative}</Text>
-              </View>
-            ))}
-          </View>
-        </SoftCard>
-      </View>
-
-      <View className="mt-8 gap-3">
-        <PillButton label="Use In Example" onPress={() => router.push("/ai/examples")} />
-        <PillButton
-          label="Practice Pronunciation"
-          variant="secondary"
-          onPress={() => router.push("/practice/recording")}
-        />
-      </View>
-    </ScreenShell>
+    </FlowScreen>
   );
 }

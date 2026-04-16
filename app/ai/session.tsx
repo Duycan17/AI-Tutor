@@ -1,75 +1,91 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
-import { AppHeader } from "@/src/components/app-header";
-import { PillButton, SoftCard } from "@/src/components/cards";
-import { ScreenShell } from "@/src/components/screen-shell";
+import { FlowHeader, FlowScreen, HeaderAvatar } from "@/src/components/flow-chrome";
 import { aiSession } from "@/src/data/app-data";
 
 export default function AiSessionScreen() {
   const router = useRouter();
 
   return (
-    <ScreenShell header={<AppHeader title="EnglishFlow" mode="back" avatarLabel="AI" />}>
-      <View className="gap-4">
-        <Text className="text-sm font-bold tracking-[3px] text-muted">{aiSession.eyebrow}</Text>
-        <Text className="max-w-[320px] text-[46px] font-extrabold leading-[48px] tracking-[-2px] text-ink">
-          {aiSession.title}
-        </Text>
-        <Text className="max-w-[330px] text-[18px] leading-8 text-muted">{aiSession.subtitle}</Text>
+    <FlowScreen
+      activeTab="ai"
+      header={
+        <FlowHeader
+          title="EnglishFlow"
+          leftIcon="menu"
+          rightAccessory={<HeaderAvatar icon="account" />}
+        />
+      }
+      contentClassName="items-center"
+    >
+      <View className="mt-8 h-24 w-24 items-center justify-center rounded-[28px] bg-[#E6F5EA]">
+        <MaterialCommunityIcons name="head-question-outline" size={42} color="#067647" />
       </View>
+      <Text className="mt-8 text-[30px] font-extrabold tracking-[-1px] text-ink">
+        {aiSession.title}
+      </Text>
+      <Text className="mt-4 max-w-[300px] text-center text-[16px] leading-8 text-muted">
+        Jump back into a guided lesson{"\n"}with prompts, corrections, and{"\n"}context-rich examples.
+      </Text>
 
-      <SoftCard className="mt-8 overflow-hidden rounded-[36px] bg-brand-700 p-0">
-        <View className="gap-6 px-7 py-7">
-          <View className="flex-row items-center justify-between">
-            <View className="rounded-full bg-white/15 px-4 py-2">
-              <Text className="text-xs font-bold tracking-[2px] text-white">{aiSession.streak}</Text>
-            </View>
-            <MaterialCommunityIcons name="brain" size={28} color="#FFFFFF" />
-          </View>
-
-          <View className="flex-row gap-3">
-            <View className="flex-1 rounded-[24px] bg-white/10 px-4 py-4">
-              <Text className="text-xs font-bold tracking-[2px] text-white/70">FOCUS</Text>
-              <Text className="mt-3 text-[18px] font-bold leading-7 text-white">{aiSession.duration}</Text>
-            </View>
-            <View className="flex-1 rounded-[24px] bg-white/10 px-4 py-4">
-              <Text className="text-xs font-bold tracking-[2px] text-white/70">LEVEL</Text>
-              <Text className="mt-3 text-[18px] font-bold leading-7 text-white">{aiSession.level}</Text>
-            </View>
+      <Pressable
+        onPress={() => router.push("/ai/roleplay-setup")}
+        className="mt-8 w-full rounded-[28px] bg-[#10A63D] px-5 py-5"
+        style={{
+          shadowColor: "#0E8D4B",
+          shadowOpacity: 0.16,
+          shadowRadius: 18,
+          shadowOffset: { width: 0, height: 12 },
+          elevation: 4,
+        }}
+      >
+        <View className="flex-row items-start justify-between">
+          <MaterialCommunityIcons name="message-outline" size={24} color="#FFFFFF" />
+          <View className="rounded-full bg-white/12 px-4 py-2">
+            <Text className="text-[10px] font-bold tracking-[1.5px] text-white/70">
+              {aiSession.primary.badge}
+            </Text>
           </View>
         </View>
-      </SoftCard>
+        <Text className="mt-6 text-[18px] font-bold text-white">{aiSession.primary.title}</Text>
+        <Text className="mt-1 text-[12px] text-white/80">{aiSession.primary.subtitle}</Text>
+      </Pressable>
 
-      <View className="mt-4 gap-4">
-        {aiSession.highlights.map((item) => (
-          <SoftCard key={item.id} className="rounded-[30px] bg-[#F8FCF9]">
-            <Text className="text-xs font-bold tracking-[3px] text-muted">{item.label}</Text>
-            <Text className="mt-3 text-[24px] font-extrabold leading-9 text-ink">{item.value}</Text>
-          </SoftCard>
+      <View className="mt-5 w-full gap-4">
+        {aiSession.secondary.map((item) => (
+          <Pressable
+            key={item.id}
+            onPress={() => router.push(item.route)}
+            className="rounded-[24px] bg-white/95 px-5 py-5"
+            style={{
+              shadowColor: "#064E3B",
+              shadowOpacity: 0.08,
+              shadowRadius: 16,
+              shadowOffset: { width: 0, height: 10 },
+              elevation: 3,
+            }}
+          >
+            <View className="flex-row items-center gap-4">
+              <View className="h-14 w-14 items-center justify-center rounded-[18px] bg-[#EEF4F0]">
+                <MaterialCommunityIcons name={item.icon} size={24} color="#60716A" />
+              </View>
+              <View>
+                <Text className="text-[16px] font-bold text-ink">{item.title}</Text>
+                <Text className="mt-1 text-[12px] text-muted">{item.subtitle}</Text>
+              </View>
+            </View>
+          </Pressable>
         ))}
       </View>
 
-      <SoftCard className="mt-4 rounded-[32px]">
-        <Text className="text-sm font-bold tracking-[3px] text-muted">SMART PROMPTS</Text>
-        <View className="mt-5 gap-3">
-          {aiSession.prompts.map((prompt) => (
-            <View key={prompt} className="rounded-[22px] bg-brand-50 px-5 py-4">
-              <Text className="text-[16px] leading-7 text-brand-900">{prompt}</Text>
-            </View>
-          ))}
+      <View className="mt-8 rounded-full bg-[#DDEEE3] px-5 py-3">
+        <View className="flex-row items-center gap-2">
+          <MaterialCommunityIcons name="lightbulb-on-outline" size={14} color="#60716A" />
+          <Text className="text-[11px] font-semibold text-muted">{aiSession.promptTip}</Text>
         </View>
-      </SoftCard>
-
-      <View className="mt-8 gap-3">
-        <PillButton label="Open Example Lab" onPress={() => router.push("/ai/examples")} />
-        <PillButton
-          label="Practice Speaking"
-          variant="secondary"
-          onPress={() => router.push("/practice/speaking-intro")}
-        />
       </View>
-    </ScreenShell>
+    </FlowScreen>
   );
 }
