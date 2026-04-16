@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import type { ComponentProps } from "react";
 
 import { BrandMark } from "@/src/components/brand-mark";
@@ -34,6 +34,7 @@ const highlights = [
 
 export default function WelcomeScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
 
   return (
     <SafeAreaView className="flex-1 bg-canvas">
@@ -41,21 +42,24 @@ export default function WelcomeScreen() {
 
       <ScrollView
         className="flex-1"
-        contentContainerClassName="grow px-6 pb-6 pt-4"
-        contentContainerStyle={{ flexGrow: 1 }}
+        contentContainerClassName="grow px-6 pt-3"
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingBottom: insets.bottom + 20,
+        }}
         showsVerticalScrollIndicator={false}
       >
         <View className="min-w-0">
           <BrandMark compact variant="minimal" />
         </View>
 
-        <View className="mt-6 self-start rounded-[22px] border border-brand-100 bg-brand-100/50 px-3 py-1.5">
+        <View className="mt-5 self-start rounded-[22px] border border-brand-100 bg-brand-100/50 px-3 py-1.5">
           <Text className="text-[9px] font-semibold tracking-[2.4px] text-muted">
             BOUTIQUE LANGUAGE CONSERVATORY
           </Text>
         </View>
 
-        <Text className="mt-5 text-[42px] font-extrabold leading-[44px] tracking-[-1.6px] text-ink">
+        <Text className="mt-4 text-[40px] font-extrabold leading-[42px] tracking-[-1.4px] text-ink">
           Learn practical{"\n"}
           <Text className="italic text-brand-700">English</Text> every day
         </Text>
@@ -74,11 +78,11 @@ export default function WelcomeScreen() {
           ))}
         </View>
 
-        <View className="mt-6 overflow-hidden rounded-[28px] bg-brand-900 p-5">
+        <View className="mt-5 overflow-hidden rounded-[28px] bg-brand-900 p-5">
           <View className="absolute inset-0 bg-[#072F35]" />
           <View className="absolute left-10 top-10 h-28 w-28 rounded-full bg-[#1C9CC3]/30" />
           <View className="absolute right-[-20px] bottom-[-10px] h-40 w-40 rounded-full bg-[#5DE1E6]/20" />
-          <View className="relative min-h-[160px] rotate-[-2deg] items-center justify-center rounded-[24px] border border-white/10 bg-white/5">
+          <View className="relative min-h-[148px] rotate-[-2deg] items-center justify-center rounded-[24px] border border-white/10 bg-white/5">
             <View className="absolute left-1/2 top-0 h-20 w-20 -translate-x-10 border-x border-t border-[#A9E9FF]/35" />
             <Text className="text-[34px] font-light tracking-[1px] text-[#A9E9FF]/85">
               learning
@@ -87,7 +91,7 @@ export default function WelcomeScreen() {
           </View>
         </View>
 
-        <View className="mt-6 gap-3 pt-1">
+        <View className="mt-5 gap-3 pt-1">
           <PrimaryAction label="Get started" onPress={() => router.push("/onboarding/goals")} />
           <SecondaryAction
             label="Log in"

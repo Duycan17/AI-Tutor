@@ -94,7 +94,8 @@ export function SecondaryAction({
   return (
     <Pressable
       onPress={onPress}
-      className={`min-h-[58px] items-center justify-center rounded-[22px] border border-brand-900/6 bg-white/80 px-6 ${className}`}
+      className={`min-h-[58px] items-center justify-center rounded-[22px] border border-brand-900/10 bg-white px-6 ${className}`}
+      style={softShadow}
     >
       <Text className="text-[17px] font-extrabold text-brand-700">{label}</Text>
     </Pressable>
@@ -220,10 +221,10 @@ export function ToggleSwitch({
     >
       <View
         className={`h-9 w-9 items-center justify-center rounded-full ${
-          enabled ? "ml-auto bg-[#2563EB]" : "bg-white"
+          enabled ? "ml-auto bg-brand-100" : "bg-white"
         }`}
       >
-        {enabled ? <MaterialCommunityIcons name="check" size={20} color="#FFFFFF" /> : null}
+        {enabled ? <MaterialCommunityIcons name="check" size={20} color="#067647" /> : null}
       </View>
     </Pressable>
   );

@@ -2,11 +2,10 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { BrandMark } from "@/src/components/brand-mark";
 import {
-  ChoicePill,
   IconBadge,
   OnboardingBackdrop,
   PrimaryAction,
@@ -19,6 +18,13 @@ export default function StudyScheduleScreen() {
   const [frequency, setFrequency] = useState("three");
   const [bestTime, setBestTime] = useState("afternoon");
   const [remindersEnabled, setRemindersEnabled] = useState(true);
+  const insets = useSafeAreaInsets();
+
+  const frequencyOptions = [
+    { id: "daily", label: "Daily" },
+    { id: "three", label: "3 days/week" },
+    { id: "weekends", label: "Weekends" },
+  ] as const;
 
   return (
     <SafeAreaView className="flex-1 bg-canvas">
@@ -26,48 +32,72 @@ export default function StudyScheduleScreen() {
 
       <ScrollView
         className="flex-1"
-        contentContainerClassName="px-6 pb-6 pt-4"
+        contentContainerClassName="px-6 pt-4"
+        contentContainerStyle={{ paddingBottom: insets.bottom + 22 }}
         showsVerticalScrollIndicator={false}
       >
         <View className="flex-row items-center justify-between">
-          <BrandMark compact variant="minimal" />
+          <View className="max-w-[76%]">
+            <BrandMark compact variant="minimal" />
+          </View>
           <Pressable
             onPress={() => router.replace("/auth/sign-up")}
-            className="h-12 w-12 items-center justify-center"
+            className="h-12 w-12 items-center justify-center rounded-full bg-white/80"
           >
             <MaterialCommunityIcons name="close" size={34} color="#44534B" />
           </Pressable>
         </View>
 
-        <Text className="mt-8 text-[42px] leading-[46px] tracking-[-1.6px] text-ink">
+        <Text className="mt-8 text-[40px] leading-[44px] tracking-[-1.2px] text-ink">
           Learning Momentum.
         </Text>
-        <Text className="mt-4 text-[16px] leading-7 text-muted">
+        <Text className="mt-3 max-w-[340px] text-[16px] leading-7 text-muted">
           Design a ritual that fits your life. Consistency is the secret of the masters.
         </Text>
 
-        <SurfaceCard className="mt-8 bg-[#F1F6F2] px-5 py-5">
+        <SurfaceCard className="mt-7 bg-white/90 px-5 py-5">
           <View className="flex-row items-center gap-4">
             <MaterialCommunityIcons name="calendar-clock-outline" size={28} color="#067647" />
             <Text className="text-[15px] font-bold tracking-[2px] text-muted">FREQUENCY</Text>
           </View>
 
-          <View className="mt-5 flex-row flex-wrap gap-3">
-            <ChoicePill label="Daily" active={frequency === "daily"} onPress={() => setFrequency("daily")} />
-            <ChoicePill
-              label="3 days/week"
-              active={frequency === "three"}
-              onPress={() => setFrequency("three")}
-            />
-            <ChoicePill
-              label="Weekends"
-              active={frequency === "weekends"}
+          <View className="mt-5 gap-3">
+            <View className="flex-row gap-3">
+              {frequencyOptions.slice(0, 2).map((item) => {
+                const active = frequency === item.id;
+
+                return (
+                  <Pressable
+                    key={item.id}
+                    onPress={() => setFrequency(item.id)}
+                    className={`min-h-[52px] flex-1 items-center justify-center rounded-[18px] border px-4 ${
+                      active ? "border-brand-700 bg-brand-700" : "border-brand-900/8 bg-[#F5F8F6]"
+                    }`}
+                  >
+                    <Text className={`text-[15px] font-bold ${active ? "text-white" : "text-ink"}`}>
+                      {item.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+
+            <Pressable
               onPress={() => setFrequency("weekends")}
-            />
+              className={`min-h-[52px] items-center justify-center rounded-[18px] border px-4 ${
+                frequency === "weekends"
+                  ? "border-brand-700 bg-brand-700"
+                  : "border-brand-900/8 bg-[#F5F8F6]"
+              }`}
+            >
+              <Text className={`text-[15px] font-bold ${frequency === "weekends" ? "text-white" : "text-ink"}`}>
+                Weekends
+              </Text>
+            </Pressable>
           </View>
         </SurfaceCard>
 
-        <SurfaceCard className="mt-6 bg-[#F1F6F2] px-5 py-5">
+        <SurfaceCard className="mt-6 bg-white/90 px-5 py-5">
           <View className="flex-row items-center gap-4">
             <MaterialCommunityIcons name="clock-outline" size={28} color="#067647" />
             <Text className="text-[15px] font-bold tracking-[2px] text-muted">BEST TIME</Text>
@@ -85,7 +115,11 @@ export default function StudyScheduleScreen() {
                 <Pressable
                   key={item.id}
                   onPress={() => setBestTime(item.id)}
-                  className={`flex-1 rounded-[22px] px-3 py-4 ${active ? "bg-brand-700" : "bg-white"}`}
+                  className={`flex-1 rounded-[20px] border px-3 py-4 ${
+                    active
+                      ? "border-brand-700 bg-brand-700"
+                      : "border-brand-900/8 bg-[#F5F8F6]"
+                  }`}
                 >
                   <View className="items-center">
                     <MaterialCommunityIcons
@@ -103,7 +137,7 @@ export default function StudyScheduleScreen() {
           </View>
         </SurfaceCard>
 
-        <SurfaceCard className="mt-6 flex-row items-center gap-4 bg-[#F1F6F2] px-5 py-5">
+        <SurfaceCard className="mt-6 flex-row items-center gap-4 bg-white/90 px-5 py-5">
           <IconBadge icon="bell-ring-outline" className="h-16 w-16" iconSize={28} iconColor="#28473D" />
           <View className="flex-1">
             <Text className="text-[18px] font-extrabold text-ink">Study Reminders</Text>
