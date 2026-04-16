@@ -1,44 +1,64 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
-import { AppHeader } from "@/src/components/app-header";
-import { PillButton, SoftCard } from "@/src/components/cards";
-import { ScreenShell } from "@/src/components/screen-shell";
+import { FlowHeader, FlowScreen } from "@/src/components/flow-chrome";
 import { speakingRecording } from "@/src/data/app-data";
 
 export default function RecordingScreen() {
   const router = useRouter();
 
   return (
-    <ScreenShell header={<AppHeader title="EnglishFlow" mode="back" avatarLabel="SP" />}>
-      <View className="gap-3">
-        <Text className="text-sm font-semibold tracking-[3px] text-muted">
-          {speakingRecording.eyebrow}
-        </Text>
-        <Text className="text-[42px] font-extrabold leading-[44px] tracking-[-2px] text-ink">
-          {speakingRecording.phrase}
-        </Text>
-        <Text className="text-base font-semibold text-muted">{speakingRecording.phonetic}</Text>
+    <FlowScreen
+      activeTab="practice"
+      header={
+        <FlowHeader
+          title="Speak"
+          titleCentered
+          leftIcon="close"
+          onLeftPress={() => router.back()}
+        />
+      }
+      contentClassName="items-center"
+    >
+      <Text className="mt-6 text-[14px] font-medium tracking-[1px] text-muted">
+        {speakingRecording.eyebrow}
+      </Text>
+      <Text className="mt-3 text-center text-[30px] font-extrabold tracking-[-1px] text-ink">
+        {speakingRecording.phrase}
+      </Text>
+      <View className="mt-4 rounded-full bg-[#A9C5AF] px-4 py-2">
+        <Text className="text-[12px] font-semibold text-muted">{speakingRecording.phonetic}</Text>
       </View>
 
-      <SoftCard className="mt-10 items-center rounded-[36px] bg-[#F3F8F5] p-8">
-        <View className="h-44 w-44 items-center justify-center rounded-full bg-brand-700">
-          <View className="h-28 w-28 items-center justify-center rounded-full border-[10px] border-white/20 bg-brand-500">
-            <MaterialCommunityIcons name="microphone" size={42} color="#FFFFFF" />
-          </View>
-        </View>
-        <Text className="mt-8 text-[32px] font-extrabold text-brand-900">
-          {speakingRecording.timer}
-        </Text>
-        <Text className="mt-2 text-[18px] font-bold text-ink">Tap to Stop</Text>
-        <Text className="mt-2 text-base text-muted">{speakingRecording.status}</Text>
-      </SoftCard>
-
-      <View className="mt-8 gap-3">
-        <PillButton label="Review Feedback" onPress={() => router.push("/ai/feedback")} />
-        <PillButton label="Back to Speaking" variant="secondary" onPress={() => router.push("/practice/speaking-intro")} />
+      <View className="mt-10 flex-row items-end gap-[8px]">
+        {[40, 68, 92, 60, 110, 76, 100, 64, 88, 56, 72, 58].map((height, index) => (
+          <View
+            key={index}
+            className={`w-[4px] rounded-full ${index % 3 === 1 ? "bg-[#18BF53]" : "bg-[#0E8D4B]"}`}
+            style={{ height }}
+          />
+        ))}
       </View>
-    </ScreenShell>
+
+      <Text className="mt-6 text-[18px] font-semibold text-[#0E8D4B]">{speakingRecording.timer}</Text>
+
+      <Pressable
+        onPress={() => router.push("/practice/pronunciation-score")}
+        className="mt-40 h-24 w-24 items-center justify-center rounded-full bg-[#10A63D]"
+        style={{
+          shadowColor: "#0E8D4B",
+          shadowOpacity: 0.24,
+          shadowRadius: 18,
+          shadowOffset: { width: 0, height: 10 },
+          elevation: 8,
+        }}
+      >
+        <MaterialCommunityIcons name="stop" size={28} color="#FFFFFF" />
+      </Pressable>
+
+      <Text className="mt-8 text-[18px] font-bold text-ink">Tap to Stop</Text>
+      <Text className="mt-2 text-[14px] text-muted">{speakingRecording.status}</Text>
+    </FlowScreen>
   );
 }

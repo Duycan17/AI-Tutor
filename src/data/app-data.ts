@@ -562,13 +562,19 @@ export const listeningSeries = {
     title: "Modern Marketplace",
     subtitle: "Conversational nuances in commerce.",
     meta: ["12:40", "Intermediate"],
-    route: "/practice/listening-question" as Href,
+    route: "/practice/audio-player" as Href,
   },
   items: [
-    { id: "botanical", title: "Botanical Terms", meta: ["8:15", "Beginner"] },
-    { id: "city", title: "City Orchestration", meta: ["15:50", "Advanced"] },
-    { id: "etiquette", title: "Evening Etiquette", meta: ["10:20", "Intermediate"] },
+    { id: "botanical", title: "Botanical Terms", meta: ["8:15", "Beginner"], locked: false },
+    { id: "city", title: "City Orchestration", meta: ["15:50", "Advanced"], locked: true },
+    { id: "etiquette", title: "Evening Etiquette", meta: ["10:20", "Intermediate"], locked: true },
   ],
+};
+
+export const audioPlayer = {
+  title: "Sustainable Forestry",
+  subtitle: "Boutique Series • Lesson 04",
+  speed: "1.2x",
 };
 
 export const listeningQuestion = {
@@ -592,6 +598,16 @@ export const listeningQuestion = {
       translation: "The rain falls softly",
     },
   ],
+};
+
+export const listeningReview = {
+  title: "Excellent!",
+  subtitle: "Your ear is becoming attuned.",
+  transcript: '"Le jardin est magnifique en automne."',
+  translation: "The garden is beautiful in autumn.",
+  phonetic: "/ma.ɲi.fik/",
+  note:
+    "The word magnifique is an adjective that doesn't change gender in its singular form.",
 };
 
 export const writingPrompt = {
@@ -656,6 +672,43 @@ export const speakingRecording = {
   phonetic: "/lə ʒaʁ.dɛ̃ bɔ.ta.nik/",
   timer: "00:04",
   status: "Listening to your voice...",
+};
+
+export const shadowingMode = {
+  title: "Shadowing Mode",
+  phrase: "Le silence de la\nforêt.",
+  translation: "The silence of the forest.",
+};
+
+export const pronunciationScore = {
+  accuracy: 85,
+  title: "Great Job!",
+  subtitle:
+    "Your accent is becoming more natural. Focus on the r-vowels in the next session.",
+  milestoneTitle: "New Milestone",
+  milestoneCopy: "Consistent pronunciation\nfor 5 mins",
+};
+
+export const speakingFeedbackDetail = {
+  title: "Magnifique!",
+  subtitle: "Your rhythm is near perfect.",
+  fluency: 82,
+  phonemes: ["Bon", "jour", "née"] as const,
+  tipTitle: 'The "Née" Vowel',
+  tipCopy:
+    'Keep your jaw slightly higher. Aim for a brighter "ee" sound like in \'Bee\'.',
+};
+
+export const speakingSummary = {
+  title: "Session Summary",
+  stats: [
+    { id: "words", value: "245", label: "WORDS" },
+    { id: "accuracy", value: "87%", label: "ACCURACY" },
+    { id: "xp", value: "+50", label: "XP" },
+  ],
+  trendValue: "87%",
+  trendLabel: "This Session",
+  trendDelta: "+2%",
 };
 
 export const profile = {
