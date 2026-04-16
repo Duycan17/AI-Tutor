@@ -38,6 +38,15 @@ dist/
 .next/
 out/
 
+# Android build artifacts
+android/.gradle/
+android/**/build/
+android/.cxx/
+android/local.properties
+android/gradlew
+android/gradlew.bat
+android/**/AndroidManifest.xml
+
 # Temporary files
 *.tmp
 *.temp

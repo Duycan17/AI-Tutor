@@ -13,7 +13,23 @@
       "typedRoutes": true
     },
     "plugins": [
-      "expo-router"
-    ]
+      "expo-router",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Cho phep AI Tutor App truy cap microphone de ghi am giong noi cua ban.",
+          "speechRecognitionPermission": "Cho phep AI Tutor App nhan dang giong noi de dien noi dung vao o chat.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ]
+    ],
+    "android": {
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.anonymous.aitutorapp"
+    }
   }
 }
