@@ -2,55 +2,113 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 
-import { AppHeader } from "@/src/components/app-header";
-import { PillButton, SoftCard } from "@/src/components/cards";
-import { ScreenShell } from "@/src/components/screen-shell";
+import { FlowHeader, FlowScreen } from "@/src/components/flow-chrome";
 import { grammarModules } from "@/src/data/app-data";
+
+function HelpIcon() {
+  return <MaterialCommunityIcons name="help-circle-outline" size={22} color="#0D8A57" />;
+}
 
 export default function GrammarModulesScreen() {
   const router = useRouter();
 
   return (
-    <ScreenShell header={<AppHeader title="EnglishFlow" mode="back" avatarLabel="EF" />}>
-      <View className="gap-3">
-        <Text className="text-sm font-bold tracking-[3px] text-muted">CURRICULUM</Text>
-        <Text className="text-[44px] font-extrabold leading-[46px] tracking-[-2px] text-ink">
+    <FlowScreen
+      activeTab="modules"
+      header={
+        <FlowHeader
+          title="Grammar Mastery"
+          titleCentered
+          leftIcon="close"
+          onLeftPress={() => router.back()}
+          rightAccessory={<HelpIcon />}
+        />
+      }
+    >
+      <View className="gap-2">
+        <Text className="text-[12px] font-bold tracking-[3px] text-muted">CURRICULUM</Text>
+        <Text className="text-[28px] font-extrabold tracking-[-1px] text-ink">
           Grammar Modules
         </Text>
       </View>
 
-      <View className="mt-8 gap-4">
-        {grammarModules.map((module) => (
-          <Pressable key={module.id} onPress={() => router.push(module.route)}>
-            <SoftCard className="flex-row items-center gap-4 rounded-[28px] bg-[#F3F8F5] p-5">
-              <View className="h-16 w-16 items-center justify-center rounded-[20px] bg-brand-100">
-                <MaterialCommunityIcons name={module.icon} size={28} color="#067647" />
+      <Pressable
+        onPress={() => router.push(grammarModules[2].route)}
+        className="mt-6 rounded-[30px] bg-white/95 px-5 py-5"
+        style={{
+          shadowColor: "#064E3B",
+          shadowOpacity: 0.08,
+          shadowRadius: 18,
+          shadowOffset: { width: 0, height: 12 },
+          elevation: 4,
+        }}
+      >
+        <View className="flex-row items-start justify-between">
+          <View className="h-10 w-10 items-center justify-center rounded-full bg-[#DFFAE7]">
+            <MaterialCommunityIcons name={grammarModules[2].icon} size={18} color="#067647" />
+          </View>
+          <View className="h-16 w-16 rounded-full bg-[#F1F6F3]" />
+        </View>
+        <View className="mt-12">
+          <Text className="text-[17px] font-bold text-ink">{grammarModules[2].title}</Text>
+          <Text className="mt-1 text-[14px] text-muted">{grammarModules[2].subtitle}</Text>
+        </View>
+      </Pressable>
+
+      <View className="mt-4 flex-row gap-4">
+        <Pressable
+          onPress={() => router.push(grammarModules[0].route)}
+          className="flex-1 rounded-[30px] bg-[#EEF4F0] px-5 py-5"
+        >
+          <View className="flex-row items-start justify-between">
+            <View className="h-10 w-10 items-center justify-center rounded-full bg-[#DFFAE7]">
+              <MaterialCommunityIcons name={grammarModules[0].icon} size={18} color="#067647" />
+            </View>
+            <View className="h-2 w-2 rounded-full bg-[#19AA49]" />
+          </View>
+          <View className="mt-20">
+            <Text className="text-[17px] font-bold text-ink">{grammarModules[0].title}</Text>
+            <View className="mt-2 flex-row gap-2">
+              <View className="rounded-full bg-[#DFFAE7] px-3 py-1">
+                <Text className="text-[10px] font-bold text-[#4A8E60]">A/AN</Text>
               </View>
-              <View className="flex-1 gap-1">
-                <Text className="text-[22px] font-extrabold text-ink">{module.title}</Text>
-                <Text className="text-base text-muted">{module.subtitle}</Text>
+              <View className="rounded-full bg-[#DFFAE7] px-3 py-1">
+                <Text className="text-[10px] font-bold text-[#4A8E60]">THE</Text>
               </View>
-              <MaterialCommunityIcons name="chevron-right" size={24} color="#7A8A84" />
-            </SoftCard>
-          </Pressable>
-        ))}
+            </View>
+          </View>
+        </Pressable>
+
+        <Pressable
+          onPress={() => router.push(grammarModules[1].route)}
+          className="flex-1 rounded-[30px] bg-[#EEF4F0] px-5 py-5"
+        >
+          <View className="flex-row items-start justify-between">
+            <View className="h-10 w-10 items-center justify-center rounded-full bg-[#DFFAE7]">
+              <MaterialCommunityIcons name={grammarModules[1].icon} size={18} color="#067647" />
+            </View>
+            <MaterialCommunityIcons name="dots-horizontal" size={18} color="#CFD7D3" />
+          </View>
+          <View className="mt-20">
+            <Text className="text-[17px] font-bold text-ink">{grammarModules[1].title}</Text>
+            <Text className="mt-1 text-[11px] leading-4 text-muted">{grammarModules[1].subtitle}</Text>
+          </View>
+        </Pressable>
       </View>
 
-      <SoftCard className="mt-8">
-        <Text className="text-sm font-bold tracking-[3px] text-muted">SMART TIP</Text>
-        <Text className="mt-3 text-[22px] font-bold leading-8 text-ink">
-          Review Past Continuous
-        </Text>
-        <Text className="mt-2 text-base leading-7 text-muted">
-          Pair tense study with a short writing exercise so the structure sticks faster.
-        </Text>
-      </SoftCard>
-
-      <PillButton
-        label="Grammar Mastery"
-        className="mt-8"
-        onPress={() => router.push("/practice/quiz")}
-      />
-    </ScreenShell>
+      <Pressable
+        onPress={() => router.push("/practice/lesson-reader")}
+        className="mt-6 flex-row items-center rounded-[24px] border border-[#19AA49] bg-[#EEF8F2] px-4 py-4"
+      >
+        <View className="h-10 w-10 items-center justify-center rounded-full bg-[#0F8E4A]">
+          <MaterialCommunityIcons name="creation-outline" size={18} color="#FFFFFF" />
+        </View>
+        <View className="ml-3 flex-1">
+          <Text className="text-[12px] font-bold tracking-[2px] text-[#2F8A56]">SMART TIP</Text>
+          <Text className="text-[14px] font-semibold text-ink">Review Past Continuous</Text>
+        </View>
+        <MaterialCommunityIcons name="chevron-right" size={20} color="#9BA8A2" />
+      </Pressable>
+    </FlowScreen>
   );
 }

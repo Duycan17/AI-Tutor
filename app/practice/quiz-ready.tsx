@@ -27,7 +27,7 @@ export default function QuizReadyScreen() {
       </SoftCard>
 
       <View className="mt-8 gap-3">
-        <PillButton label="Begin Session" onPress={() => router.push("/practice/flashcards")} />
+        <PillButton label="Begin Session" onPress={() => router.push("/practice/quiz-result")} />
         <PillButton label="Review Word Detail" variant="secondary" onPress={() => router.push("/modules/word-detail")} />
       </View>
     </ScreenShell>

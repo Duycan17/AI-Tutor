@@ -230,6 +230,50 @@ export const topicCards = [
   },
 ];
 
+export const topicDetail = {
+  title: "Nature",
+  mastery: 65,
+  learned: 13,
+  total: 20,
+  remaining: 7,
+  words: [
+    {
+      id: "bosque",
+      word: "Bosque",
+      translation: "Forest",
+      icon: "leaf" as IconName,
+      mastered: true,
+    },
+    {
+      id: "montana",
+      word: "Montana",
+      translation: "Mountain",
+      icon: "image-filter-hdr" as IconName,
+      mastered: true,
+    },
+    {
+      id: "lluvia",
+      word: "Lluvia",
+      translation: "Rain",
+      icon: "water" as IconName,
+    },
+    {
+      id: "relampago",
+      word: "Relampago",
+      translation: "Lightning",
+      icon: "lock-outline" as IconName,
+      locked: true,
+    },
+    {
+      id: "arrecife",
+      word: "Arrecife",
+      translation: "Reef",
+      icon: "lock-outline" as IconName,
+      locked: true,
+    },
+  ],
+};
+
 export const flashcardDeck = [
   {
     id: "ephemeral",
@@ -250,6 +294,14 @@ export const flashcardDeck = [
     tags: ["radiant", "glowing", "shining", "soft-lit"],
   },
 ];
+
+export const wordSavedState = {
+  word: "Ephemeral",
+  collection: "Personal Bank",
+  totalWords: 142,
+  dailyGoal: 8,
+  dailyGoalTarget: 10,
+};
 
 export const aiTutorActions = [
   {
@@ -370,6 +422,33 @@ export const aiFeedback = {
   ],
 };
 
+export const nuanceAnalysis = {
+  title: "Word Nuance",
+  pair: ["Big", "Enormous"] as const,
+  cards: [
+    {
+      id: "big",
+      word: "Big",
+      level: "A1",
+      description:
+        "Large in size, degree, or amount. General utility word for anything above average scale.",
+      example: '"That is a big house."',
+    },
+    {
+      id: "enormous",
+      word: "Enormous",
+      level: "B2",
+      description:
+        'Extraordinarily large in size or intensity. Implies a sense of awe or "beyond expectation."',
+      example: '"The mountain was enormous."',
+    },
+  ],
+  insightTitle: "The Scale Shift",
+  insightLead: "Think of Big as a factual measurement.",
+  insightBody:
+    "Enormous adds an emotional weight. It suggests that the size is so significant it might be overwhelming or surprising.",
+};
+
 export const quizOverview = {
   module: "LEXICON MODULE",
   title: "Advanced Verb Mastery",
@@ -387,13 +466,21 @@ export const quizOverview = {
   footnote: "Required score for passing: 70%",
 };
 
+export const quizResult = {
+  accuracy: 90,
+  xp: 450,
+  streak: 12,
+  title: "Well done, Scholar!",
+  subtitle: "Your linguistic journey flourishes.",
+};
+
 export const grammarModules = [
   {
     id: "articles",
     title: "Articles",
     subtitle: "A/AN • THE",
     icon: "alpha-a-box-outline" as IconName,
-    route: "/practice/quiz-ready" as Href,
+    route: "/practice/rule-summary" as Href,
   },
   {
     id: "prepositions",
@@ -407,9 +494,66 @@ export const grammarModules = [
     title: "Tenses",
     subtitle: "Master timelines & aspects",
     icon: "timeline-clock-outline" as IconName,
-    route: "/practice/quiz" as Href,
+    route: "/practice/lesson-reader" as Href,
   },
 ];
+
+export const lessonReader = {
+  progress: 35,
+  title: "Lesson: Present Perfect",
+  eyebrow: "THE CONCEPT",
+  headline: "Actions with a\nlasting bridge to now.",
+  body:
+    "We use the Present Perfect for actions that happened at an unspecified time or started in the past and continue today.",
+  structureLabel: "STRUCTURE",
+  structure: "Subject + Have/Has + Past\nParticiple",
+  examplePrefix: '"I ',
+  exampleHighlight: "have lived",
+  exampleSuffix: ' here since 2010."',
+  tags: ["Unspecified time", "Still true"],
+};
+
+export const ruleSummary = {
+  title: "Rule Summary",
+  eyebrow: "CORE RULE",
+  headline: "The Present\nPerfect Tense",
+  copy:
+    "Connects the past to the present. Use it for actions that happened at an unspecified time or started in the past and continue now.",
+  examples: [
+    {
+      id: "ongoing",
+      label: "ONGOING ACTION",
+      sentence: '"I have lived here since 2010."',
+      icon: "check-circle" as IconName,
+    },
+    {
+      id: "recent",
+      label: "RECENT EXPERIENCE",
+      sentence: '"She has already visited Paris."',
+      icon: "history" as IconName,
+    },
+  ],
+};
+
+export const grammarPractice = {
+  title: "Practice",
+  current: 3,
+  total: 5,
+  prompt: "Fill in the missing word to complete the\npresent perfect tense:",
+  sentence: ["She", "_____", "finished", "her", "thesis."] as const,
+  options: ["have", "has", "is", "was"],
+  selected: "has",
+};
+
+export const sentenceReorder = {
+  title: "Reorder",
+  current: 3,
+  total: 4,
+  prompt: "Translate this phrase",
+  phrase: '"I study grammar every morning."',
+  placed: ["Grammar", "mastery"],
+  options: ["morning", "every", "I", "study", "mastery", "Grammar"],
+};
 
 export const listeningSeries = {
   heading: "Audio Paths",
@@ -454,6 +598,50 @@ export const writingPrompt = {
   eyebrow: "THE DAILY REFLECTION",
   title: "Describe your day.",
   cta: "Start writing",
+};
+
+export const writingEditor = {
+  title: "Editor",
+  topic: "Modern\nEthics",
+  goal: "15 mins left",
+  placeholder: "Start writing your masterpiece...",
+  words: "128 words",
+};
+
+export const aiCorrection = {
+  title: "AI Review",
+  sentenceParts: ["I have ", "went", " to the library", "yesterday to study."] as const,
+  suggestionLabel: "AI SUGGESTION",
+  correctionLabel: "CORRECTION",
+  tag: "GRAMMAR",
+  from: "went",
+  to: "gone",
+  note:
+    'Use gone with "have" to form the present perfect tense. "Went" is the simple past and doesn\'t need "have."',
+};
+
+export const errorBreakdown = {
+  title: "Explanation",
+  original: ["I ", "has", " been learning English for", "three years."] as const,
+  corrected: ["I ", "have", " been learning English for", "three years."] as const,
+  ruleTitle: "Subject-Verb Agreement",
+  ruleTag: "GRAMMAR RULE",
+  ruleBody:
+    "In the Present Perfect Continuous tense, the auxiliary verb have/has must match the subject.",
+  groups: [
+    { id: "third", label: "SINGULAR (3RD)", subject: "He/She/It", verb: "has" },
+    { id: "first", label: "FIRST PERSON", subject: "I / You / We", verb: "have" },
+  ],
+  reminder:
+    'Remember: "I" always takes the plural form of the auxiliary verb "have," even though it refers to one person.',
+};
+
+export const saveWriting = {
+  title: "Done",
+  headline: "Great Job!",
+  subtitle: "Saved to Notebook",
+  cardTitle: "Practice makes perfect",
+  cardBody: "This correction has been categorized\nunder 'Common Verb Tense Errors'.",
 };
 
 export const speakingIntro = {

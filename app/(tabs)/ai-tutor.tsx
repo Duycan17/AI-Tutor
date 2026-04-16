@@ -39,7 +39,7 @@ export default function AiTutorScreen() {
       <SoftCard className="mt-8 flex-row items-center gap-3 rounded-full px-6 py-5">
         <MaterialCommunityIcons name="lightbulb-on-outline" size={22} color="#245244" />
         <Text className="flex-1 text-lg font-semibold text-brand-900">
-          Try saying: "Bonjour, comment ça va?"
+          Try saying: &quot;Bonjour, comment ça va?&quot;
         </Text>
       </SoftCard>
     </ScreenShell>

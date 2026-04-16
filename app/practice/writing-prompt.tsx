@@ -1,45 +1,58 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
-import { AppHeader } from "@/src/components/app-header";
-import { PillButton, SoftCard } from "@/src/components/cards";
-import { ScreenShell } from "@/src/components/screen-shell";
+import { FlowHeader, FlowScreen } from "@/src/components/flow-chrome";
 import { writingPrompt } from "@/src/data/app-data";
+
+function HelpIcon() {
+  return <MaterialCommunityIcons name="help-circle-outline" size={22} color="#0D8A57" />;
+}
 
 export default function WritingPromptScreen() {
   const router = useRouter();
 
   return (
-    <ScreenShell header={<AppHeader title="EnglishFlow" mode="back" avatarLabel="WR" />}>
-      <View className="mt-4 items-center gap-6">
-        <View className="h-24 w-24 items-center justify-center rounded-[28px] bg-brand-100">
-          <MaterialCommunityIcons name="pencil-box-outline" size={46} color="#067647" />
+    <FlowScreen
+      activeTab="practice"
+      header={
+        <FlowHeader
+          title="Writing Prompt"
+          titleCentered
+          leftIcon="close"
+          onLeftPress={() => router.back()}
+          rightAccessory={<HelpIcon />}
+        />
+      }
+      contentClassName="items-center"
+    >
+      <View className="mt-8 h-[260px] w-[210px] rounded-[28px] bg-[#EDF3EF] p-4">
+        <View className="h-full overflow-hidden rounded-[22px] bg-[#D4D9D7]">
+          <View className="absolute left-5 top-8 h-28 w-12 rounded-full bg-[#355B3F]" />
+          <View className="absolute left-2 top-20 h-24 w-16 rounded-full bg-[#8E4B1B]" />
+          <View className="absolute bottom-0 left-0 right-0 h-16 bg-[#9B6A44]" />
+          <View className="absolute bottom-5 left-8 h-10 w-10 rounded-full bg-[#F7F6F2]" />
+          <View className="absolute right-6 top-12 h-40 w-20 rounded-[12px] bg-[#F1F1EB]" />
+          <View className="absolute bottom-4 right-4 h-12 w-12 items-center justify-center rounded-[14px] bg-white">
+            <MaterialCommunityIcons name="square-edit-outline" size={24} color="#0D8A57" />
+          </View>
         </View>
-        <Text className="text-[20px] font-semibold text-muted">Writing Prompt</Text>
       </View>
 
-      <SoftCard className="mt-10 rounded-[36px] bg-white/95 p-8">
-        <Text className="text-sm font-semibold tracking-[3px] text-muted">{writingPrompt.eyebrow}</Text>
-        <Text className="mt-5 text-[44px] font-extrabold leading-[46px] tracking-[-2px] text-ink">
-          {writingPrompt.title}
-        </Text>
-        <Text className="mt-5 text-[18px] leading-8 text-muted">
-          Capture a real moment from today. Aim for 4 to 6 sentences and focus on clarity before perfection.
-        </Text>
-      </SoftCard>
+      <Text className="mt-10 text-[14px] font-medium tracking-[2px] text-muted">
+        {writingPrompt.eyebrow}
+      </Text>
+      <Text className="mt-4 text-center text-[30px] font-extrabold tracking-[-1px] text-ink">
+        {writingPrompt.title}
+      </Text>
 
-      <View className="mt-8 gap-3">
-        <PillButton
-          label={writingPrompt.cta}
-          onPress={() => router.push("/ai/session")}
-        />
-        <PillButton
-          label="Need Grammar Support"
-          variant="secondary"
-          onPress={() => router.push("/practice/grammar-modules")}
-        />
-      </View>
-    </ScreenShell>
+      <Pressable
+        onPress={() => router.push("/practice/writing-editor")}
+        className="mt-12 w-full flex-row items-center justify-center gap-2 rounded-[18px] bg-[#0AA33B] py-5"
+      >
+        <Text className="text-[18px] font-bold text-white">{writingPrompt.cta}</Text>
+        <MaterialCommunityIcons name="arrow-right" size={18} color="#FFFFFF" />
+      </Pressable>
+    </FlowScreen>
   );
 }
