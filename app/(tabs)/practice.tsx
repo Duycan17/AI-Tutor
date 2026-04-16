@@ -33,26 +33,20 @@ export default function PracticeScreen() {
                 onPress={() => router.push(item.route)}
               >
                 <DashboardCard
-                  className={`justify-between p-5 ${
-                    item.id === "oral" ? "min-h-[170px] bg-brand-700" : "min-h-[152px] bg-[#EEF5F1]"
-                  }`}
+                  className="h-[170px] justify-between bg-[#EEF5F1] p-5"
                 >
-                  <View
-                    className={`h-16 w-16 items-center justify-center rounded-[20px] ${
-                      item.id === "oral" ? "bg-white/20" : item.id === "audio" || item.id === "rules" ? "bg-[#62F58A]" : "bg-brand-100"
-                    }`}
-                  >
+                  <View className="h-16 w-16 items-center justify-center rounded-[20px] bg-brand-100">
                     <MaterialCommunityIcons
-                      name={item.icon}
+                      name={item.id === "oral" ? "microphone" : item.icon}
                       size={30}
-                      color={item.id === "oral" ? "#FFFFFF" : "#067647"}
+                      color="#067647"
                     />
                   </View>
                   <View className="gap-2">
-                    <Text className={`text-[11px] font-bold tracking-[2px] ${item.id === "oral" ? "text-white/75" : "text-muted"}`}>
+                    <Text className="text-[11px] font-bold tracking-[2px] text-muted">
                       {item.eyebrow}
                     </Text>
-                    <Text className={`text-[22px] font-extrabold leading-7 ${item.id === "oral" ? "text-white" : "text-ink"}`}>
+                    <Text className="text-[22px] font-extrabold leading-7 text-ink">
                       {item.title}
                     </Text>
                   </View>

@@ -28,6 +28,13 @@ module.exports = {
       },
       fontFamily: {
         sans: ["System"]
+      },
+      fontWeight: {
+        medium: "500",
+        semibold: "575",
+        bold: "640",
+        extrabold: "700",
+        black: "760"
       }
     }
   },
