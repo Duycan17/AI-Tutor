@@ -609,28 +609,169 @@ export const nuanceAnalysis = {
 };
 
 export const quizOverview = {
-  module: "LEXICON MODULE",
-  title: "Advanced Verb Mastery",
-  items: [
+  title: "Choose Mode",
+  subtitle: "Select a quiz type to start",
+  modes: [
     {
-      label: "10 Questions",
-      caption: "Multiple Choice",
-      icon: "checkbox-marked-circle-outline" as IconName,
+      id: "quick",
+      title: "Quick Quiz",
+      subtitle: "5 MINUTES",
+      icon: "lightning-bolt-outline" as IconName,
+      route: "/practice/timed-quiz-question" as Href,
     },
-    { label: "3 Minutes", caption: "Timed Session", icon: "timer-outline" as IconName },
+    {
+      id: "topic",
+      title: "Topic Quiz",
+      subtitle: "CUSTOM FOCUS",
+      icon: "shape-outline" as IconName,
+      route: "/practice/untimed-quiz-question" as Href,
+    },
+    {
+      id: "ai",
+      title: "AI Review",
+      subtitle: "ADAPTIVE PATH",
+      icon: "head-cog-outline" as IconName,
+      route: "/practice/review-plan" as Href,
+      featured: true,
+    },
   ],
-  description:
-    "Test your comprehension of nuanced academic verbs. This session focuses on context clues and synonym selection from our recent editorial reading series.",
-  rewards: ["+150 XP Mastery Reward", "Precision Badge Eligibility"],
-  footnote: "Required score for passing: 70%",
+  dailyProgress: 65,
 };
 
 export const quizResult = {
-  accuracy: 90,
-  xp: 450,
-  streak: 12,
-  title: "Well done, Scholar!",
-  subtitle: "Your linguistic journey flourishes.",
+  score: "9/10",
+  time: "4:12",
+  xp: "150",
+  accuracy: "90%",
+  title: "Verdant Scholar",
+};
+
+export const timedQuizQuestion = {
+  title: "Select the correct verb form",
+  eyebrow: "GRAMMAR FOCUS",
+  prompt:
+    "Complete the following sentence\nusing the most appropriate\nconjugation for formal dialogue:",
+  sentence: '"Yesterday, after the rain had\nstopped, the gardener _______ the lilies."',
+  options: ["Tended", "Was tending", "Had tended", "Will tend"],
+  selected: "Was tending",
+  timer: "00:30",
+  progress: "QUESTION 08/12",
+};
+
+export const untimedQuizQuestion = {
+  title: "Past Perfect",
+  eyebrow: "CONCEPT FOCUS",
+  lesson: "LESSON 14",
+  progress: 75,
+  sentence: "He ____ (finish) his work\nbefore the meeting.",
+  options: [
+    { id: "A", label: "had finished", correct: true },
+    { id: "B", label: "has finished" },
+    { id: "C", label: "finished" },
+    { id: "D", label: "finishing" },
+  ],
+};
+
+export const hintQuizState = {
+  lesson: "LESSON 04",
+  title: "Past Perfect Tense",
+  subtitle: "Select the correct verb form for the context.",
+  quote: '"By the time the train arrived,\nthey _________ for two\nhours."',
+  options: ["had waited", "have waited", "waited"],
+  hint:
+    "Think about a completed action\nin the past before another past\naction.",
+};
+
+export const confidenceRating = {
+  title: "How sure are you?",
+  subtitle: "Rate your answer confidence",
+  selected: 5,
+  insightTitle: "Growth Insight",
+  insightCopy: "Self-reflection speeds up retention by\n15%",
+};
+
+export const aiWeakAnalysis = {
+  eyebrow: "DEEP ANALYSIS",
+  title: "AI Insights",
+  subtitle: "Personalized focus areas derived from your last 48\nhours of study.",
+  cards: [
+    {
+      id: "verbs",
+      title: "Difficulty with irregular verbs",
+      subtitle: "Past participle forms of 'bring' and 'buy'\nare frequently swapped.",
+      tag: "PATTERN DETECTED",
+    },
+    {
+      id: "sincefor",
+      title: "Confusion between Since/For",
+      subtitle: "Errors occur when describing durations of\ntime vs. points in time.",
+      tag: "TIMELINE ERROR",
+    },
+  ],
+};
+
+export const reviewPlan = {
+  eyebrow: "CURATED FOR YOU",
+  title: "Next Steps",
+  subtitle: "Your personalized path to mastery is ready.\nFocus on these core areas today.",
+  mastery: 64,
+  items: [
+    {
+      id: "module4",
+      title: "Review Module 4",
+      subtitle: "Vocab & Syntax focus",
+      icon: "book-open-variant" as IconName,
+      done: false,
+    },
+    {
+      id: "speak5",
+      title: "Speak for 5 mins",
+      subtitle: "Daily fluency drill",
+      icon: "microphone-outline" as IconName,
+      done: true,
+    },
+    {
+      id: "tense",
+      title: "Tense Drill",
+      subtitle: "Perfecting past participles",
+      icon: "sort-variant" as IconName,
+      done: false,
+    },
+  ],
+};
+
+export const mistakeNotebook = {
+  title: "Recent Slips",
+  count: "3 ITEMS",
+  cards: [
+    {
+      id: "grammar",
+      tag: "Grammar",
+      question: 'The phrase for "I am reading" in French\nis...',
+      wrong: "Je suis lis",
+      correct: "Je lis",
+    },
+    {
+      id: "vocab",
+      tag: "Vocabulary",
+      question: 'Translate "The Apple" to Spanish:',
+      wrong: "El manzana",
+      correct: "La manzana",
+    },
+    {
+      id: "particles",
+      tag: "Particles",
+      question: "Particle placement after the lesson",
+      wrong: "Skipped review",
+      correct: "Queued for retry",
+    },
+  ],
+};
+
+export const retakeQuiz = {
+  title: "Try again?",
+  subtitle: "Focus on your weak points.",
+  badge: "PERSONALIZED REVIEW",
 };
 
 export const grammarModules = [

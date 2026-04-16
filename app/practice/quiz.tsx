@@ -15,70 +15,62 @@ export default function QuizEntryScreen() {
         <FlowHeader
           title="EnglishFlow"
           leftIcon="menu"
-          rightAccessory={<HeaderAvatar icon="account" subtle />}
+          rightAccessory={<HeaderAvatar icon="account" />}
         />
       }
+      contentClassName="items-center"
     >
-      <View className="overflow-hidden rounded-[28px] bg-[#121917] px-5 pb-6 pt-20">
-        <View className="absolute -right-8 top-3 h-28 w-28 rounded-full bg-white/90" />
-        <View className="absolute left-4 top-8 rounded-full bg-[#62F58A] px-4 py-2">
-          <Text className="text-[11px] font-bold tracking-[2px] text-brand-900">{quizOverview.module}</Text>
-        </View>
-        <Text className="mt-2 text-[18px] font-extrabold leading-8 text-white">
-          Advanced Verb{"\n"}Mastery
-        </Text>
-      </View>
+      <Text className="mt-20 text-[30px] font-extrabold tracking-[-1px] text-ink">
+        {quizOverview.title}
+      </Text>
+      <Text className="mt-3 text-center text-[16px] text-muted">{quizOverview.subtitle}</Text>
 
-      <View className="mt-4 flex-row gap-4">
-        {quizOverview.items.map((item) => (
-          <View key={item.label} className="flex-1 rounded-[22px] bg-[#EEF4F0] px-4 py-4">
-            <MaterialCommunityIcons name={item.icon} size={20} color="#067647" />
-            <Text className="mt-4 text-[13px] font-semibold text-ink">{item.label}</Text>
-            <Text className="mt-1 text-[14px] leading-6 text-muted">{item.caption}</Text>
-          </View>
+      <View className="mt-10 w-full gap-5">
+        {quizOverview.modes.map((mode) => (
+          <Pressable
+            key={mode.id}
+            onPress={() => router.push(mode.route)}
+            className={`rounded-[28px] px-5 py-5 ${mode.featured ? "bg-[#10A63D]" : "bg-white/95"}`}
+            style={{
+              shadowColor: mode.featured ? "#0E8D4B" : "#064E3B",
+              shadowOpacity: mode.featured ? 0.16 : 0.08,
+              shadowRadius: 18,
+              shadowOffset: { width: 0, height: 12 },
+              elevation: 4,
+            }}
+          >
+            <View className="flex-row items-center">
+              <View className={`h-14 w-14 items-center justify-center rounded-[18px] ${mode.featured ? "bg-white/15" : "bg-[#E6F5EA]"}`}>
+                <MaterialCommunityIcons
+                  name={mode.icon}
+                  size={24}
+                  color={mode.featured ? "#FFFFFF" : "#0E8D4B"}
+                />
+              </View>
+              <View className="ml-4 flex-1">
+                <Text className={`text-[18px] font-bold ${mode.featured ? "text-white" : "text-ink"}`}>
+                  {mode.title}
+                </Text>
+                <Text className={`mt-1 text-[12px] font-bold tracking-[1.5px] ${mode.featured ? "text-white/70" : "text-muted"}`}>
+                  {mode.subtitle}
+                </Text>
+              </View>
+              {!mode.featured ? (
+                <MaterialCommunityIcons name="chevron-right" size={24} color="#9CCBAA" />
+              ) : (
+                <MaterialCommunityIcons name="sparkles" size={20} color="#BFF8D0" />
+              )}
+            </View>
+          </Pressable>
         ))}
       </View>
 
-      <View
-        className="mt-5 rounded-[28px] bg-white/95 px-5 py-5"
-        style={{
-          shadowColor: "#064E3B",
-          shadowOpacity: 0.08,
-          shadowRadius: 18,
-          shadowOffset: { width: 0, height: 12 },
-          elevation: 4,
-        }}
-      >
-        <Text className="text-[18px] font-bold text-ink">Quiz Description</Text>
-        <Text className="mt-4 text-[14px] leading-7 text-muted">{quizOverview.description}</Text>
-
-        <View className="mt-5 gap-4">
-          {quizOverview.rewards.map((reward, index) => (
-            <View key={reward} className="flex-row items-center gap-3">
-              <View className="h-9 w-9 items-center justify-center rounded-full bg-[#DFFAE7]">
-                <MaterialCommunityIcons
-                  name={index === 0 ? "medal-outline" : "seal-variant"}
-                  size={18}
-                  color="#067647"
-                />
-              </View>
-              <Text className="text-[14px] font-medium text-ink">{reward}</Text>
-            </View>
-          ))}
+      <View className="mt-12 flex-row items-center rounded-full bg-[#EEF4F0] px-5 py-4">
+        <View className="h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#0E8D4B]">
+          <Text className="text-[10px] font-bold text-[#0E8D4B]">{quizOverview.dailyProgress}%</Text>
         </View>
+        <Text className="ml-4 text-[14px] text-muted">Daily goal progress</Text>
       </View>
-
-      <Pressable
-        onPress={() => router.push("/practice/quiz-ready")}
-        className="mt-8 flex-row items-center justify-center gap-2 rounded-[18px] bg-[#0AA33B] py-5"
-      >
-        <Text className="text-[18px] font-bold text-white">Start Quiz</Text>
-        <MaterialCommunityIcons name="arrow-right" size={20} color="#FFFFFF" />
-      </Pressable>
-
-      <Text className="mt-4 text-center text-[11px] font-medium text-muted">
-        {quizOverview.footnote}
-      </Text>
     </FlowScreen>
   );
 }
