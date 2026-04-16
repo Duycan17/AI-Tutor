@@ -3,6 +3,21 @@ module.exports = {
   content: ["./app/**/*.{js,jsx,ts,tsx}", "./src/**/*.{js,jsx,ts,tsx}"],
   presets: [require("nativewind/preset")],
   theme: {
+    fontSize: {
+      xs: ["11px", { lineHeight: "15px" }],
+      sm: ["13px", { lineHeight: "18px" }],
+      base: ["15px", { lineHeight: "22px" }],
+      lg: ["17px", { lineHeight: "25px" }],
+      xl: ["19px", { lineHeight: "28px" }],
+      "2xl": ["22px", { lineHeight: "30px" }],
+      "3xl": ["28px", { lineHeight: "36px" }],
+      "4xl": ["34px", { lineHeight: "42px" }],
+      "5xl": ["42px", { lineHeight: "50px" }],
+      "6xl": ["50px", { lineHeight: "58px" }],
+      "7xl": ["58px", { lineHeight: "66px" }],
+      "8xl": ["66px", { lineHeight: "74px" }],
+      "9xl": ["76px", { lineHeight: "84px" }]
+    },
     extend: {
       colors: {
         canvas: "#F5FAF7",
@@ -27,14 +42,14 @@ module.exports = {
         soft: "0px 16px 48px rgba(6, 78, 59, 0.12)"
       },
       fontFamily: {
-        sans: ["System"]
+        sans: ["Manrope_500Medium"]
       },
       fontWeight: {
         medium: "500",
-        semibold: "575",
-        bold: "640",
-        extrabold: "700",
-        black: "760"
+        semibold: "600",
+        bold: "700",
+        extrabold: "800",
+        black: "800"
       }
     }
   },

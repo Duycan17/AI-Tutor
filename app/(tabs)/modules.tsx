@@ -17,7 +17,7 @@ export default function ModulesScreen() {
     <DashboardShell accessory={{ type: "avatar", label: "AT" }}>
       <View className="gap-2">
         <Text className="text-[18px] text-muted">{modulesDashboard.greeting}</Text>
-        <Text className="text-[48px] font-extrabold leading-[50px] tracking-[-1.6px] text-ink">
+        <Text className="text-[40px] font-extrabold leading-[50px] tracking-[-1.6px] text-ink">
           {modulesDashboard.headline}
         </Text>
       </View>
@@ -47,7 +47,7 @@ export default function ModulesScreen() {
             {modulesDashboard.peakEyebrow}
           </Text>
         </View>
-        <Text className="mt-8 max-w-[270px] text-[32px] font-extrabold leading-10 text-white">
+        <Text className="mt-8 max-w-[270px] text-[32px] font-bold leading-10 text-white">
           {modulesDashboard.peakTitle}
         </Text>
         <Text className="mt-5 max-w-[280px] text-[17px] leading-8 text-white/85">
