@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "AI Tutor App",
+    "slug": "ai-tutor-app",
+    "scheme": "aitutorapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
